@@ -205,12 +205,12 @@ button {
 }
 
 .store-logo-frame {
-  width: 64px;
-  height: 64px;
+  width: 72px; /* antes 64px; súbelo a 80px o 88px si quieres el círculo entero más grande */
+  height: 72px;
   border-radius: var(--radius-full);
   background-color: var(--color-surface-lowest);
   border: 1px solid var(--color-outline-variant);
-  padding: var(--space-xs);
+  padding: 0; /* quita el relleno interior de 4px */
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -219,27 +219,33 @@ button {
 }
 
 .store-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: var(--radius-full);
+  width: 150%;
+  height: 150%;
+  object-fit: cover;
+  transform: scale(1.12); /* recorta el margen blanco que trae el PNG */
   display: block;
 }
 
 .store-info {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-sm); /* 8px para compensar que la imagen no tiene line-height extra */
   min-width: 0;
   flex: 1;
 }
 
 .store-title {
-  font-size: 28px;
-  line-height: 34px;
-  letter-spacing: -0.4px;
-  font-weight: 700;
-  color: var(--color-on-surface);
+  display: flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.store-wordmark {
+  display: block;
+  width: 100%;
+  max-width: 260px; /* ajusta entre 220px y 280px según cómo lo veas al lado del logo circular */
+  height: auto;
+  object-fit: contain;
 }
 
 .badge-row {
