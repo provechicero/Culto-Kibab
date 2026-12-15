@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Culto Kibab — Pedir Kebab</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Store Header -->
+    <header class="store-header">
+      <div class="store-header-inner">
+        <div class="store-logo-frame">
+          <img src="logo.png" alt="Logo de Culto Kibab" class="store-logo">
+        </div>
+
+        <div class="store-info">
+          <h1 class="store-title">Culto Kibab</h1>
+
+          <div class="badge-row">
+            <span class="badge badge--success" role="status">
+              <span class="material-symbols-outlined" aria-hidden="true">skillet</span>
+              <span>Cocina abierta</span>
+            </span>
+            <span class="badge badge--numeric" role="status">
+              <span>Para 4 kebabs</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Section 1: Ingredient Stock -->
+      <section aria-labelledby="stock-heading">
+        <article class="card">
+          <header class="card-header">
+            <div class="card-heading-group">
+              <h2 id="stock-heading" class="card-title">¿Se puede pedir kebab?</h2>
+              <p class="card-subtitle">Stock actual en casa para preparar tu pedido</p>
+            </div>
+          </header>
+
+          <ul class="ingredient-list" aria-label="Lista de ingredientes">
+            <li class="ingredient-item">
+              <span class="ingredient-label">
+                <span class="material-symbols-outlined" aria-hidden="true">eco</span>
+                <span>Lechuga</span>
+              </span>
+              <span class="badge badge--success" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <span>Stock: Sí</span>
+              </span>
+            </li>
+
+            <li class="ingredient-item">
+              <span class="ingredient-label">
+                <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
+                <span>Cebolla morada</span>
+              </span>
+              <span class="badge badge--error" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                <span>Stock: No</span>
+              </span>
+            </li>
+
+            <li class="ingredient-item">
+              <span class="ingredient-label">
+                <span class="material-symbols-outlined" aria-hidden="true">bakery_dining</span>
+                <span>Pan</span>
+              </span>
+              <span class="badge badge--success" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <span>Stock: Sí</span>
+              </span>
+            </li>
+
+            <li class="ingredient-item">
+              <span class="ingredient-label">
+                <span class="material-symbols-outlined" aria-hidden="true">kebab_dining</span>
+                <span>Carne</span>
+              </span>
+              <span class="badge badge--success" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <span>Stock: Sí</span>
+              </span>
+            </li>
+
+            <li class="ingredient-item">
+              <span class="ingredient-label">
+                <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
+                <span>Salsa</span>
+              </span>
+              <span class="badge badge--error" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+                <span>Stock: No</span>
+              </span>
+            </li>
+
+            <li class="ingredient-item">
+              <span class="ingredient-label">
+                <span class="material-symbols-outlined" aria-hidden="true">spa</span>
+                <span>Tomate</span>
+              </span>
+              <span class="badge badge--success" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <span>Stock: Sí</span>
+              </span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Section 2: Order Kebab -->
+      <section aria-labelledby="order-heading">
+        <article class="card">
+          <header class="card-header card-header--split">
+            <h2 id="order-heading" class="card-title">¿Pedir Kibab?</h2>
+            <span class="limit-tag">Máx. 4 hoy</span>
+          </header>
+
+          <!-- Base Item Row -->
+          <div class="item-row">
+            <div class="item-details">
+              <span class="item-name">Kebab normal</span>
+              <span class="item-price">Base 4,50 €</span>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="quantity-stepper" role="group" aria-label="Cantidad de kebabs">
+              <button id="quantity-decrease-btn" class="icon-button" type="button" aria-label="Restar kebab">
+                <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+              </button>
+              <span id="quantity-value" class="quantity-value">1</span>
+              <button id="quantity-increase-btn" class="icon-button" type="button" aria-label="Sumar kebab">
+                <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extras Checklist -->
+          <fieldset class="extras-group">
+            <legend class="extras-legend">Extras en tu kebab</legend>
+
+            <label class="extra-option">
+              <span class="extra-option-left">
+                <input type="checkbox" name="extras" value="doble carne" data-price="1.5" checked class="extra-checkbox">
+                <span>¿Doble de carne?</span>
+              </span>
+              <span class="extra-price">+1,50 €</span>
+            </label>
+
+            <label class="extra-option">
+              <span class="extra-option-left">
+                <input type="checkbox" name="extras" value="doble salsa" data-price="0.25" class="extra-checkbox">
+                <span>Doble de salsa</span>
+              </span>
+              <span class="extra-price">+0,25 €</span>
+            </label>
+
+            <label class="extra-option">
+              <span class="extra-option-left">
+                <input type="checkbox" name="extras" value="patatas dentro" data-price="0.75" class="extra-checkbox">
+                <span>Patatas dentro</span>
+              </span>
+              <span class="extra-price">+0,75 €</span>
+            </label>
+          </fieldset>
+        </article>
+      </section>
+
+      <!-- Confirmation Banner -->
+      <div id="order-confirmation" class="confirmation-banner" hidden role="status">
+        <span class="material-symbols-outlined confirmation-icon" aria-hidden="true">check_circle</span>
+        <div class="confirmation-body">
+          <p class="confirmation-title">¡Pedido enviado a cocina!</p>
+          <p id="confirmation-detail" class="confirmation-detail">1x Kebab normal [doble carne] — 6,00 €</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Order Dock -->
+    <footer class="order-dock">
+      <div class="order-summary">
+        <span id="order-summary-text" class="order-summary-text">Kebab normal [doble carne]</span>
+        <span id="order-total-price" class="order-total">6,00 €</span>
+      </div>
+
+      <button id="order-submit-btn" class="primary-button" type="button">
+        <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+        <span>PEDIR</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

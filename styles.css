@@ -1,0 +1,680 @@
+/* ==========================================================================
+   Design Tokens (Culto Kibab)
+   ========================================================================== */
+
+:root {
+  /* Brand & Semantic Colors (Light Theme) */
+  --color-primary: #A00021;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #C81A32;
+  --color-on-primary-container: #FFFFFF;
+
+  --color-secondary: #306B00;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #D8F6C0;
+  --color-on-secondary-container: #163800;
+
+  --color-tertiary: #684900;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FFE8B3;
+  --color-on-tertiary-container: #422C00;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  /* Surfaces & Borders */
+  --color-surface: #FAF5EA;
+  --color-surface-dim: #EAE1CE;
+  --color-surface-bright: #FFFDF8;
+  --color-surface-lowest: #FFFFFF;
+  --color-surface-low: #F6EFE0;
+  --color-surface-container: #EFE6D2;
+  --color-surface-high: #E7DEC8;
+  --color-surface-highest: #DFD4BC;
+  --color-on-surface: #1D1812;
+  --color-on-surface-variant: #544A3C;
+  --color-outline: #857A6A;
+  --color-outline-variant: #D6CBB6;
+
+  /* Typography */
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 28px;
+  --page-margin: 16px;
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-state: 120ms;
+  --easing-state: ease-out;
+}
+
+/* Optional Dark Theme (toggle .dark on <html> or <body>) */
+.dark {
+  --color-primary: #FFB3B1;
+  --color-on-primary: #680012;
+  --color-primary-container: #C81A32;
+  --color-on-primary-container: #FFFFFF;
+
+  --color-secondary: #8ADB55;
+  --color-on-secondary: #163800;
+  --color-secondary-container: #235100;
+  --color-on-secondary-container: #D8F6C0;
+
+  --color-tertiary: #FEBB30;
+  --color-on-tertiary: #422C00;
+  --color-tertiary-container: #5E4100;
+  --color-on-tertiary-container: #FFE8B3;
+
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+
+  --color-surface: #17130E;
+  --color-surface-dim: #120E0A;
+  --color-surface-bright: #3D352B;
+  --color-surface-lowest: #0F0C08;
+  --color-surface-low: #1F1A14;
+  --color-surface-container: #262019;
+  --color-surface-high: #312A21;
+  --color-surface-highest: #3C3429;
+  --color-on-surface: #EFE6D2;
+  --color-on-surface-variant: #D0C5B2;
+  --color-outline: #9B907E;
+  --color-outline-variant: #494034;
+}
+
+/* ==========================================================================
+   Base Reset & Global Elements
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+p,
+ul,
+li,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   Layout Shell
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--space-lg) var(--page-margin) 144px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+}
+
+/* ==========================================================================
+   Store Header
+   ========================================================================== */
+
+.store-header {
+  padding: var(--space-lg) var(--page-margin) var(--space-md);
+  background-color: var(--color-surface-low);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.store-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.store-logo-frame {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-xs);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.store-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-full);
+  display: block;
+}
+
+.store-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  flex: 1;
+}
+
+.store-title {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ==========================================================================
+   Reusable Components: Badges
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.badge .material-symbols-outlined {
+  font-size: 12px;
+}
+
+.badge--success {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+.badge--numeric {
+  background-color: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge--error {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+/* ==========================================================================
+   Reusable Components: Cards
+   ========================================================================== */
+
+.card {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.card-header--split {
+  align-items: center;
+}
+
+.card-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.card-title {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.limit-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Reusable Components: Buttons
+   ========================================================================== */
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+  transition:
+    transform var(--duration-state) var(--easing-state),
+    background-color var(--duration-state) var(--easing-state);
+}
+
+.icon-button .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.icon-button:hover {
+  background-color: var(--color-surface-container);
+}
+
+.icon-button:active {
+  transform: scale(0.95);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.primary-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  transition:
+    transform var(--duration-state) var(--easing-state),
+    background-color var(--duration-state) var(--easing-state);
+}
+
+.primary-button .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.primary-button:hover {
+  background-color: var(--color-primary-container);
+}
+
+.primary-button:active {
+  transform: scale(0.98);
+}
+
+.primary-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Section 1: Ingredient Stock List
+   ========================================================================== */
+
+.ingredient-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ingredient-item {
+  padding: var(--space-sm) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.ingredient-item + .ingredient-item {
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.ingredient-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--color-on-surface);
+}
+
+.ingredient-label .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--color-on-surface-variant);
+}
+
+/* ==========================================================================
+   Section 2: Base Item & Extras Checklist
+   ========================================================================== */
+
+.item-row {
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.item-name {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.item-price {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.quantity-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.quantity-value {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.extras-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.extras-legend {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-sm);
+}
+
+.extra-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  cursor: pointer;
+  transition: background-color var(--duration-state) var(--easing-state);
+}
+
+.extra-option:hover {
+  background-color: var(--color-surface-container);
+}
+
+.extra-option-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--color-on-surface);
+}
+
+.extra-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-outline);
+  background-color: var(--color-surface-lowest);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition:
+    background-color var(--duration-state) var(--easing-state),
+    border-color var(--duration-state) var(--easing-state);
+}
+
+.extra-checkbox:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.extra-checkbox:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.extra-price {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.extra-option:has(.extra-checkbox:checked) .extra-price {
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Confirmation Banner
+   ========================================================================== */
+
+.confirmation-banner {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-secondary-container);
+  border: 1px solid var(--color-secondary);
+  padding: var(--space-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  color: var(--color-on-secondary-container);
+}
+
+.confirmation-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.confirmation-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.confirmation-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.confirmation-detail {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ==========================================================================
+   Sticky Bottom Order Dock
+   ========================================================================== */
+
+.order-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  width: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+  background-color: var(--color-surface-lowest);
+  border-top: 1px solid var(--color-outline-variant);
+  padding: var(--space-md) var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.order-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.order-summary-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-total {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
