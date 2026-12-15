@@ -1,5 +1,4 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 const base_price = 4.5;
 const min_quantity = 1;
 const max_quantity = 4;
