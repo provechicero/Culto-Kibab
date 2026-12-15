@@ -3,100 +3,43 @@
    ========================================================================== */
 
 :root {
-  /* Brand & Semantic Colors (Light Theme) */
   --color-primary: #A00021;
   --color-on-primary: #FFFFFF;
   --color-primary-container: #C81A32;
-  --color-on-primary-container: #FFFFFF;
 
   --color-secondary: #306B00;
-  --color-on-secondary: #FFFFFF;
   --color-secondary-container: #D8F6C0;
   --color-on-secondary-container: #163800;
 
-  --color-tertiary: #684900;
-  --color-on-tertiary: #FFFFFF;
-  --color-tertiary-container: #FFE8B3;
-  --color-on-tertiary-container: #422C00;
-
-  --color-error: #BA1A1A;
-  --color-on-error: #FFFFFF;
   --color-error-container: #FFDAD6;
   --color-on-error-container: #93000A;
 
-  /* Surfaces & Borders */
   --color-surface: #FAF5EA;
-  --color-surface-dim: #EAE1CE;
-  --color-surface-bright: #FFFDF8;
   --color-surface-lowest: #FFFFFF;
   --color-surface-low: #F6EFE0;
   --color-surface-container: #EFE6D2;
-  --color-surface-high: #E7DEC8;
-  --color-surface-highest: #DFD4BC;
   --color-on-surface: #1D1812;
   --color-on-surface-variant: #544A3C;
   --color-outline: #857A6A;
   --color-outline-variant: #D6CBB6;
 
-  /* Typography */
   --font-sans: "Instrument Sans", sans-serif;
   --font-mono: "Source Code Pro", monospace;
 
-  /* Spacing Scale */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
-  --space-xl: 32px;
   --space-section: 28px;
   --page-margin: 16px;
 
-  /* Border Radii */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Motion */
   --duration-state: 120ms;
   --easing-state: ease-out;
-}
-
-/* Optional Dark Theme (toggle .dark on <html> or <body>) */
-.dark {
-  --color-primary: #FFB3B1;
-  --color-on-primary: #680012;
-  --color-primary-container: #C81A32;
-  --color-on-primary-container: #FFFFFF;
-
-  --color-secondary: #8ADB55;
-  --color-on-secondary: #163800;
-  --color-secondary-container: #235100;
-  --color-on-secondary-container: #D8F6C0;
-
-  --color-tertiary: #FEBB30;
-  --color-on-tertiary: #422C00;
-  --color-tertiary-container: #5E4100;
-  --color-on-tertiary-container: #FFE8B3;
-
-  --color-error: #FFB4AB;
-  --color-on-error: #690005;
-  --color-error-container: #93000A;
-  --color-on-error-container: #FFDAD6;
-
-  --color-surface: #17130E;
-  --color-surface-dim: #120E0A;
-  --color-surface-bright: #3D352B;
-  --color-surface-lowest: #0F0C08;
-  --color-surface-low: #1F1A14;
-  --color-surface-container: #262019;
-  --color-surface-high: #312A21;
-  --color-surface-highest: #3C3429;
-  --color-on-surface: #EFE6D2;
-  --color-on-surface-variant: #D0C5B2;
-  --color-outline: #9B907E;
-  --color-outline-variant: #494034;
 }
 
 /* ==========================================================================
@@ -109,13 +52,8 @@
   box-sizing: border-box;
 }
 
-html,
 body {
   margin: 0;
-  padding: 0;
-}
-
-body {
   background-color: var(--color-surface);
   color: var(--color-on-surface);
   font-family: var(--font-sans);
@@ -167,7 +105,7 @@ button {
 }
 
 /* ==========================================================================
-   Layout Shell
+   Layout Shell & Header
    ========================================================================== */
 
 .app-shell {
@@ -175,7 +113,6 @@ button {
   width: 100%;
   max-width: 448px;
   margin: 0 auto;
-  background-color: var(--color-surface);
   display: flex;
   flex-direction: column;
 }
@@ -187,10 +124,6 @@ button {
   flex-direction: column;
   gap: var(--space-section);
 }
-
-/* ==========================================================================
-   Store Header
-   ========================================================================== */
 
 .store-header {
   padding: var(--space-lg) var(--page-margin) var(--space-md);
@@ -205,12 +138,11 @@ button {
 }
 
 .store-logo-frame {
-  width: 72px; /* antes 64px; súbelo a 80px o 88px si quieres el círculo entero más grande */
+  width: 72px;
   height: 72px;
   border-radius: var(--radius-full);
   background-color: var(--color-surface-lowest);
   border: 1px solid var(--color-outline-variant);
-  padding: 0; /* quita el relleno interior de 4px */
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -222,14 +154,14 @@ button {
   width: 150%;
   height: 150%;
   object-fit: cover;
-  transform: scale(1.12); /* recorta el margen blanco que trae el PNG */
+  transform: scale(1.12);
   display: block;
 }
 
 .store-info {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm); /* 8px para compensar que la imagen no tiene line-height extra */
+  gap: var(--space-sm);
   min-width: 0;
   flex: 1;
 }
@@ -243,7 +175,7 @@ button {
 .store-wordmark {
   display: block;
   width: 100%;
-  max-width: 260px; /* ajusta entre 220px y 280px según cómo lo veas al lado del logo circular */
+  max-width: 260px;
   height: auto;
   object-fit: contain;
 }
@@ -256,7 +188,7 @@ button {
 }
 
 /* ==========================================================================
-   Reusable Components: Badges
+   Components: Badges, Cards & Buttons
    ========================================================================== */
 
 .badge {
@@ -281,20 +213,10 @@ button {
   color: var(--color-on-secondary-container);
 }
 
-.badge--numeric {
-  background-color: var(--color-tertiary-container);
-  color: var(--color-on-tertiary-container);
-  font-variant-numeric: tabular-nums;
-}
-
 .badge--error {
   background-color: var(--color-error-container);
   color: var(--color-on-error-container);
 }
-
-/* ==========================================================================
-   Reusable Components: Cards
-   ========================================================================== */
 
 .card {
   width: 100%;
@@ -349,10 +271,6 @@ button {
   color: var(--color-on-surface-variant);
   font-variant-numeric: tabular-nums;
 }
-
-/* ==========================================================================
-   Reusable Components: Buttons
-   ========================================================================== */
 
 .icon-button {
   display: inline-flex;
@@ -428,7 +346,7 @@ button {
 }
 
 /* ==========================================================================
-   Section 1: Ingredient Stock List
+   Section 1: Ingredient Stock
    ========================================================================== */
 
 .ingredient-list {
@@ -464,7 +382,7 @@ button {
 }
 
 /* ==========================================================================
-   Section 2: Base Item & Extras Checklist
+   Section 2: Order & Extras
    ========================================================================== */
 
 .item-row {
@@ -602,7 +520,7 @@ button {
 }
 
 /* ==========================================================================
-   Confirmation Banner
+   Confirmation Banner & Order Dock
    ========================================================================== */
 
 .confirmation-banner {
@@ -637,10 +555,6 @@ button {
   font-size: 14px;
   line-height: 20px;
 }
-
-/* ==========================================================================
-   Sticky Bottom Order Dock
-   ========================================================================== */
 
 .order-dock {
   position: fixed;

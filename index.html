@@ -28,7 +28,7 @@
           </h1>
 
           <div class="badge-row">
-            <span class="badge badge--success" role="status">
+            <span class="badge badge--success">
               <span class="material-symbols-outlined" aria-hidden="true">skillet</span>
               <span>Cocina abierta</span>
             </span>
@@ -56,7 +56,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">eco</span>
                 <span>Lechuga</span>
               </span>
-              <span class="badge badge--success" role="status">
+              <span class="badge badge--success">
                 <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                 <span>Stock: Sí</span>
               </span>
@@ -67,7 +67,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
                 <span>Cebolla morada</span>
               </span>
-              <span class="badge badge--error" role="status">
+              <span class="badge badge--error">
                 <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
                 <span>Stock: No</span>
               </span>
@@ -78,7 +78,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">bakery_dining</span>
                 <span>Pan</span>
               </span>
-              <span class="badge badge--success" role="status">
+              <span class="badge badge--success">
                 <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                 <span>Stock: Sí</span>
               </span>
@@ -89,7 +89,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">kebab_dining</span>
                 <span>Carne</span>
               </span>
-              <span class="badge badge--success" role="status">
+              <span class="badge badge--success">
                 <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                 <span>Stock: Sí</span>
               </span>
@@ -100,7 +100,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
                 <span>Salsa</span>
               </span>
-              <span class="badge badge--error" role="status">
+              <span class="badge badge--error">
                 <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
                 <span>Stock: No</span>
               </span>
@@ -111,7 +111,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">spa</span>
                 <span>Tomate</span>
               </span>
-              <span class="badge badge--success" role="status">
+              <span class="badge badge--success">
                 <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                 <span>Stock: Sí</span>
               </span>
@@ -137,7 +137,7 @@
 
             <!-- Quantity Stepper -->
             <div class="quantity-stepper" role="group" aria-label="Cantidad de kebabs">
-              <button id="quantity-decrease-btn" class="icon-button" type="button" aria-label="Restar kebab">
+              <button id="quantity-decrease-btn" class="icon-button" type="button" aria-label="Restar kebab" disabled>
                 <span class="material-symbols-outlined" aria-hidden="true">remove</span>
               </button>
               <span id="quantity-value" class="quantity-value">1</span>
@@ -153,7 +153,7 @@
 
             <label class="extra-option">
               <span class="extra-option-left">
-                <input type="checkbox" name="extras" value="doble carne" data-price="1.5" checked class="extra-checkbox">
+                <input type="checkbox" name="extras" value="doble carne" data-price="1.5" class="extra-checkbox">
                 <span>¿Doble de carne?</span>
               </span>
               <span class="extra-price">+1,50 €</span>
@@ -175,7 +175,7 @@
         <span class="material-symbols-outlined confirmation-icon" aria-hidden="true">check_circle</span>
         <div class="confirmation-body">
           <p class="confirmation-title">¡Pedido enviado a cocina!</p>
-          <p id="confirmation-detail" class="confirmation-detail">1x Kebab normal [doble carne] — 6,00 €</p>
+          <p id="confirmation-detail" class="confirmation-detail"></p>
         </div>
       </div>
 
@@ -184,8 +184,8 @@
     <!-- Sticky Bottom Order Dock -->
     <footer class="order-dock">
       <div class="order-summary">
-        <span id="order-summary-text" class="order-summary-text">Kebab normal [doble carne]</span>
-        <span id="order-total-price" class="order-total">6,00 €</span>
+        <span id="order-summary-text" class="order-summary-text">1 kebab</span>
+        <span id="order-total-price" class="order-total">4,50 €</span>
       </div>
 
       <button id="order-submit-btn" class="primary-button" type="button">
