@@ -1,7 +1,7 @@
 "use strict";
-const base_price = 4.5;
+const base_price = 4;
 const min_quantity = 1;
-const max_quantity = 4;
+const max_quantity = 1;
 let quantity = 1;
 let currentSummary = '';
 let currentTotalText = '';
@@ -18,8 +18,15 @@ const orderSubmitBtn = getRequiredElement('#order-submit-btn');
 const quantityValue = getRequiredElement('#quantity-value');
 const orderSummaryText = getRequiredElement('#order-summary-text');
 const orderTotalPrice = getRequiredElement('#order-total-price');
-const orderConfirmation = getRequiredElement('#order-confirmation');
 const confirmationDetail = getRequiredElement('#confirmation-detail');
+const orderModal = getRequiredElement('#order-modal');
+const modalOrderSummary = getRequiredElement('#modal-order-summary');
+const modalOrderTotal = getRequiredElement('#modal-order-total');
+const modalCancelBtn = getRequiredElement('#modal-cancel-btn');
+const modalConfirmBtn = getRequiredElement('#modal-confirm-btn');
+const confirmationModal = getRequiredElement('#confirmation-modal');
+const confirmationCloseBtn = getRequiredElement('#confirmation-close-btn');
+const stockWarning = getRequiredElement('#stock-warning');
 const extrasCheckboxes = document.querySelectorAll('input[name="extras"]');
 const EuroFormatter = new Intl.NumberFormat('es-ES', {
     style: 'currency',
@@ -30,7 +37,7 @@ function formatEuro(amount) {
 }
 function getSelectedExtras() {
     let extrasCost = 0;
-    let selectedExtras = [];
+    const selectedExtras = [];
     extrasCheckboxes.forEach((checkbox) => {
         if (checkbox.checked) {
             const extraPrice = parseFloat(checkbox.dataset.price || '0');
@@ -41,7 +48,6 @@ function getSelectedExtras() {
     return { extrasCost, selectedExtras };
 }
 function updateOrderSummary() {
-    orderConfirmation.hidden = true;
     const { extrasCost, selectedExtras } = getSelectedExtras();
     const totalPrice = (base_price + extrasCost) * quantity;
     const quantityPrefix = quantity > 1 ? `${quantity} kebabs` : `${quantity} kebab`;
@@ -54,6 +60,17 @@ function updateOrderSummary() {
     quantityDecreaseBtn.disabled = quantity <= min_quantity;
     quantityIncreaseBtn.disabled = quantity >= max_quantity;
     orderSubmitBtn.disabled = quantity < min_quantity || quantity > max_quantity;
+}
+function updateStockWarning() {
+    const missingIngredients = document.querySelectorAll('.ingredient-list .badge--error');
+    stockWarning.hidden = missingIngredients.length === 0;
+}
+function resetOrder() {
+    quantity = min_quantity;
+    extrasCheckboxes.forEach((checkbox) => {
+        checkbox.checked = false;
+    });
+    updateOrderSummary();
 }
 quantityDecreaseBtn.addEventListener('click', () => {
     if (quantity > min_quantity) {
@@ -71,9 +88,22 @@ extrasCheckboxes.forEach((checkbox) => {
     checkbox.addEventListener('change', updateOrderSummary);
 });
 orderSubmitBtn.addEventListener('click', () => {
-    confirmationDetail.textContent = `${currentSummary} — ${currentTotalText}`;
-    orderConfirmation.hidden = false;
-    orderConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    modalOrderSummary.textContent = currentSummary;
+    modalOrderTotal.textContent = currentTotalText;
+    orderModal.showModal();
+});
+modalCancelBtn.addEventListener('click', () => {
+    orderModal.close();
+});
+modalConfirmBtn.addEventListener('click', () => {
+    orderModal.close();
+    confirmationDetail.textContent = `Has pedido ${currentSummary} por un total de ${currentTotalText}.`;
+    resetOrder();
+    confirmationModal.showModal();
+});
+confirmationCloseBtn.addEventListener('click', () => {
+    confirmationModal.close();
 });
 updateOrderSummary();
+updateStockWarning();
 //# sourceMappingURL=app.js.map

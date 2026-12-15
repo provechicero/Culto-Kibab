@@ -117,6 +117,15 @@
               </span>
             </li>
           </ul>
+
+          <div id="stock-warning" class="stock-warning" hidden role="note">
+            <svg class="stock-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <p class="stock-warning-text">Ten en cuenta que el kebab se hará con los ingredientes en stock</p>
+          </div>
         </article>
       </section>
 
@@ -125,14 +134,14 @@
         <article class="card">
           <header class="card-header card-header--split">
             <h2 id="order-heading" class="card-title">¿Pedir Kibab?</h2>
-            <span class="limit-tag">Máx. 4 hoy</span>
+            <span class="limit-tag">Máx. 1 hoy</span>
           </header>
 
           <!-- Base Item Row -->
           <div class="item-row">
             <div class="item-details">
               <span class="item-name">Kebab normal</span>
-              <span class="item-price">Base 4,50 €</span>
+              <span class="item-price">Base 4,00 €</span>
             </div>
 
             <!-- Quantity Stepper -->
@@ -170,22 +179,13 @@
         </article>
       </section>
 
-      <!-- Confirmation Banner -->
-      <div id="order-confirmation" class="confirmation-banner" hidden role="status">
-        <span class="material-symbols-outlined confirmation-icon" aria-hidden="true">check_circle</span>
-        <div class="confirmation-body">
-          <p class="confirmation-title">¡Pedido enviado a cocina!</p>
-          <p id="confirmation-detail" class="confirmation-detail"></p>
-        </div>
-      </div>
-
     </main>
 
     <!-- Sticky Bottom Order Dock -->
     <footer class="order-dock">
       <div class="order-summary">
         <span id="order-summary-text" class="order-summary-text">1 kebab</span>
-        <span id="order-total-price" class="order-total">4,50 €</span>
+        <span id="order-total-price" class="order-total">4,00 €</span>
       </div>
 
       <button id="order-submit-btn" class="primary-button" type="button">
@@ -195,6 +195,52 @@
     </footer>
 
   </div>
+
+  <!-- Order Confirmation Modal -->
+  <dialog id="order-modal" class="order-modal" aria-labelledby="order-modal-title">
+    <div class="order-modal-content">
+      <header class="order-modal-header">
+        <h2 id="order-modal-title" class="card-title">Confirmar pedido</h2>
+        <p class="card-subtitle">Revisa tu kebab antes de mandarlo a cocina</p>
+      </header>
+
+      <div class="order-modal-summary">
+        <span id="modal-order-summary" class="order-modal-detail"></span>
+        <span id="modal-order-total" class="order-total"></span>
+      </div>
+
+      <div class="order-modal-actions">
+        <button id="modal-cancel-btn" class="secondary-button" type="button">
+          Cancelar
+        </button>
+        <button id="modal-confirm-btn" class="primary-button" type="button">
+          <span class="material-symbols-outlined" aria-hidden="true">check</span>
+          <span>Confirmar</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Order Sent Modal -->
+  <dialog id="confirmation-modal" class="order-modal" aria-labelledby="confirmation-modal-title">
+    <div class="order-modal-content">
+      <header class="order-modal-header order-modal-header--status">
+        <span class="modal-status-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">check_circle</span>
+        </span>
+        <div>
+          <h2 id="confirmation-modal-title" class="card-title">¡Pedido enviado a cocina!</h2>
+          <p id="confirmation-detail" class="card-subtitle"></p>
+        </div>
+      </header>
+
+      <div class="order-modal-actions">
+        <button id="confirmation-close-btn" class="primary-button" type="button">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="app.js" defer></script>
 </body>

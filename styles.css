@@ -7,12 +7,15 @@
   --color-on-primary: #FFFFFF;
   --color-primary-container: #C81A32;
 
-  --color-secondary: #306B00;
   --color-secondary-container: #D8F6C0;
   --color-on-secondary-container: #163800;
 
   --color-error-container: #FFDAD6;
   --color-on-error-container: #93000A;
+
+  --color-warning: #8A5D00;
+  --color-warning-container: #FFE8B3;
+  --color-on-warning-container: #422C00;
 
   --color-surface: #FAF5EA;
   --color-surface-lowest: #FFFFFF;
@@ -381,6 +384,31 @@ button {
   color: var(--color-on-surface-variant);
 }
 
+.stock-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-warning-container);
+  border: 1px solid rgba(138, 93, 0, 0.25);
+  color: var(--color-on-warning-container);
+}
+
+.stock-warning-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-warning);
+}
+
+.stock-warning-text {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+}
+
 /* ==========================================================================
    Section 2: Order & Extras
    ========================================================================== */
@@ -523,39 +551,6 @@ button {
    Confirmation Banner & Order Dock
    ========================================================================== */
 
-.confirmation-banner {
-  border-radius: var(--radius-lg);
-  background-color: var(--color-secondary-container);
-  border: 1px solid var(--color-secondary);
-  padding: var(--space-md);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  color: var(--color-on-secondary-container);
-}
-
-.confirmation-icon {
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.confirmation-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.confirmation-title {
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 600;
-}
-
-.confirmation-detail {
-  font-size: 14px;
-  line-height: 20px;
-}
-
 .order-dock {
   position: fixed;
   bottom: 0;
@@ -597,4 +592,115 @@ button {
   color: var(--color-on-surface);
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Order Confirmation Modal
+   ========================================================================== */
+
+.order-modal {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-lowest);
+  color: var(--color-on-surface);
+  box-shadow: 0 20px 40px rgba(29, 24, 18, 0.22);
+}
+
+.order-modal::backdrop {
+  background-color: rgba(29, 24, 18, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.order-modal-content {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.order-modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.order-modal-summary {
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.order-modal-detail {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--color-on-surface);
+}
+
+.order-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.secondary-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  transition:
+    transform var(--duration-state) var(--easing-state),
+    background-color var(--duration-state) var(--easing-state);
+}
+
+.secondary-button:hover {
+  background-color: var(--color-surface-container);
+}
+
+.secondary-button:active {
+  transform: scale(0.98);
+}
+
+.secondary-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.order-modal-header--status {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.modal-status-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-status-icon .material-symbols-outlined {
+  font-size: 22px;
 }
