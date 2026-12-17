@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culto Kibab — Panel de Cocina</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+
+    <!-- Store Header -->
+    <header class="store-header">
+        <div class="store-header-inner">
+        <div class="store-logo-frame">
+            <img src="Img/logo.png" alt="Logo de Culto Kibab" class="store-logo">
+        </div>
+
+        <div class="store-info">
+            <h1 class="store-title">
+            <img src="Img/logo-horizontal-oscuro.png" alt="Culto Kibab" class="store-wordmark">
+            </h1>
+
+            <div class="badge-row">
+            <span class="badge badge--warning">
+                <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                <span>Panel maestro</span>
+            </span>
+            <a href="index.html" class="admin-back-link">Volver a la carta</a>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Section 1: Stock Toggles -->
+        <section aria-labelledby="admin-stock-heading">
+        <article class="card">
+            <header class="card-header card-header--split">
+            <div class="card-heading-group">
+                <h2 id="admin-stock-heading" class="card-title">Stock en cocina</h2>
+                <p class="card-subtitle">Activa o desactiva lo que tienes hoy disponible</p>
+            </div>
+            <span id="admin-stock-count" class="limit-tag">--/6</span>
+            </header>
+
+            <ul class="ingredient-list" aria-label="Control de stock de ingredientes">
+            <li class="ingredient-item">
+                <label class="ingredient-toggle-row">
+                <span class="ingredient-label">
+                    <span class="material-symbols-outlined" aria-hidden="true">eco</span>
+                    <span>Lechuga</span>
+                </span>
+                <input type="checkbox" class="stock-toggle" data-ingredient="lettuce">
+                </label>
+            </li>
+
+            <li class="ingredient-item">
+                <label class="ingredient-toggle-row">
+                <span class="ingredient-label">
+                    <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
+                    <span>Cebolla morada</span>
+                </span>
+                <input type="checkbox" class="stock-toggle" data-ingredient="redOnion">
+                </label>
+            </li>
+
+            <li class="ingredient-item">
+                <label class="ingredient-toggle-row">
+                <span class="ingredient-label">
+                    <span class="material-symbols-outlined" aria-hidden="true">bakery_dining</span>
+                    <span>Pan</span>
+                </span>
+                <input type="checkbox" class="stock-toggle" data-ingredient="bread">
+                </label>
+            </li>
+
+            <li class="ingredient-item">
+                <label class="ingredient-toggle-row">
+                <span class="ingredient-label">
+                    <span class="material-symbols-outlined" aria-hidden="true">kebab_dining</span>
+                    <span>Carne</span>
+                </span>
+                <input type="checkbox" class="stock-toggle" data-ingredient="meat">
+                </label>
+            </li>
+
+            <li class="ingredient-item">
+                <label class="ingredient-toggle-row">
+                <span class="ingredient-label">
+                    <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
+                    <span>Salsa</span>
+                </span>
+                <input type="checkbox" class="stock-toggle" data-ingredient="sauce">
+                </label>
+            </li>
+
+            <li class="ingredient-item">
+                <label class="ingredient-toggle-row">
+                <span class="ingredient-label">
+                    <span class="material-symbols-outlined" aria-hidden="true">spa</span>
+                    <span>Tomate</span>
+                </span>
+                <input type="checkbox" class="stock-toggle" data-ingredient="tomato">
+                </label>
+            </li>
+            </ul>
+        </article>
+        </section>
+
+        <!-- Section 2: Master PIN -->
+        <section aria-labelledby="admin-auth-heading">
+        <article class="card">
+            <header class="card-header">
+            <div class="card-heading-group">
+                <h2 id="admin-auth-heading" class="card-title">Código de cocina</h2>
+                <p class="card-subtitle">Se valida contra Vercel antes de publicar los cambios</p>
+            </div>
+            </header>
+
+            <div class="modal-field">
+            <label for="admin-pin-input" class="modal-field-label">PIN maestro</label>
+            <input
+                id="admin-pin-input"
+                class="modal-text-input modal-text-input--code"
+                type="password"
+                inputmode="numeric"
+                autocomplete="current-password"
+                placeholder="••••"
+            >
+            <p id="admin-status-text" class="admin-status-text" hidden role="status"></p>
+            </div>
+        </article>
+        </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Dock -->
+    <footer class="order-dock">
+        <button id="save-stock-btn" class="primary-button" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">save</span>
+            <span id="save-stock-label">Guardar stock</span>
+        </button>
+    </footer>
+
+    </div>
+
+    <script src="admin.js" defer></script>
+</body>
+</html>

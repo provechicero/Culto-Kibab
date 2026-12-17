@@ -6,7 +6,7 @@
     "lib": ["es2022", "dom"],
     "strict": true,
     "sourceMap": true,
-    "skipLibCheck": true,
-    "types": ["node"]
-  }
+    "skipLibCheck": true
+  },
+  "exclude": ["api", "node_modules"]
 }

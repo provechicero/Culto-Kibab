@@ -48,10 +48,19 @@
               <h2 id="stock-heading" class="card-title">¿Se puede pedir kebab?</h2>
               <p class="card-subtitle">Stock actual en casa para preparar tu pedido</p>
             </div>
+            <button
+              id="admin-access-btn"
+              class="icon-button"
+              type="button"
+              aria-label="Gestionar stock de cocina"
+              title="Acceso a cocina"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            </button>
           </header>
 
           <ul class="ingredient-list" aria-label="Lista de ingredientes">
-            <li class="ingredient-item">
+            <li class="ingredient-item" data-ingredient="lettuce">
               <span class="ingredient-label">
                 <span class="material-symbols-outlined" aria-hidden="true">eco</span>
                 <span>Lechuga</span>
@@ -62,7 +71,7 @@
               </span>
             </li>
 
-            <li class="ingredient-item">
+            <li class="ingredient-item" data-ingredient="redOnion">
               <span class="ingredient-label">
                 <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
                 <span>Cebolla morada</span>
@@ -73,7 +82,7 @@
               </span>
             </li>
 
-            <li class="ingredient-item">
+            <li class="ingredient-item" data-ingredient="bread">
               <span class="ingredient-label">
                 <span class="material-symbols-outlined" aria-hidden="true">bakery_dining</span>
                 <span>Pan</span>
@@ -84,7 +93,7 @@
               </span>
             </li>
 
-            <li class="ingredient-item">
+            <li class="ingredient-item" data-ingredient="meat">
               <span class="ingredient-label">
                 <span class="material-symbols-outlined" aria-hidden="true">kebab_dining</span>
                 <span>Carne</span>
@@ -95,7 +104,7 @@
               </span>
             </li>
 
-            <li class="ingredient-item">
+            <li class="ingredient-item" data-ingredient="sauce">
               <span class="ingredient-label">
                 <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
                 <span>Salsa</span>
@@ -106,7 +115,7 @@
               </span>
             </li>
 
-            <li class="ingredient-item">
+            <li class="ingredient-item" data-ingredient="tomato">
               <span class="ingredient-label">
                 <span class="material-symbols-outlined" aria-hidden="true">spa</span>
                 <span>Tomate</span>
@@ -252,6 +261,39 @@
       <div class="order-modal-actions">
         <button id="confirmation-close-btn" class="primary-button" type="button">
           Entendido
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin Access Modal -->
+  <dialog id="admin-access-modal" class="order-modal" aria-labelledby="admin-access-title">
+    <div class="order-modal-content">
+      <header class="order-modal-header">
+        <h2 id="admin-access-title" class="card-title">Acceso a cocina</h2>
+        <p class="card-subtitle">Introduce el código maestro para cambiar el stock</p>
+      </header>
+
+      <div class="modal-field">
+        <label for="admin-access-pin" class="modal-field-label">Código maestro</label>
+        <input
+          id="admin-access-pin"
+          class="modal-text-input modal-text-input--code"
+          type="password"
+          inputmode="numeric"
+          autocomplete="current-password"
+          placeholder="••••"
+        >
+        <p id="admin-access-error" class="modal-error-text" hidden role="alert"></p>
+      </div>
+
+      <div class="order-modal-actions">
+        <button id="admin-access-cancel-btn" class="secondary-button" type="button">
+          Cancelar
+        </button>
+        <button id="admin-access-submit-btn" class="primary-button" type="button">
+          <span class="material-symbols-outlined" aria-hidden="true">login</span>
+          <span id="admin-access-submit-label">Entrar</span>
         </button>
       </div>
     </div>

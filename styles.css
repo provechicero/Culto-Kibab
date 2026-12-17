@@ -281,6 +281,7 @@ button {
   justify-content: center;
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   border-radius: var(--radius-full);
   background-color: var(--color-surface-lowest);
   border: 1px solid var(--color-outline-variant);
@@ -748,4 +749,109 @@ button {
   line-height: 18px;
   font-weight: 500;
   color: var(--color-on-error-container);
+}
+
+/* ==========================================================================
+   Admin Panel & Access Modal
+   ========================================================================== */
+
+.order-dock {
+  box-shadow: 0 -4px 16px rgba(29, 24, 18, 0.06);
+}
+
+.badge--warning {
+  background-color: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+}
+
+.admin-back-link {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.admin-back-link:hover {
+  text-decoration: underline;
+}
+
+.modal-text-input--code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+}
+
+.ingredient-toggle-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+}
+
+.stock-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-error-container);
+  border: 1px solid var(--color-outline-variant);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-state) var(--easing-state),
+    border-color var(--duration-state) var(--easing-state);
+}
+
+.stock-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-lowest);
+  box-shadow: 0 1px 3px rgba(29, 24, 18, 0.2);
+  transition: transform var(--duration-state) var(--easing-state);
+}
+
+.stock-toggle:checked {
+  background-color: var(--color-on-secondary-container);
+  border-color: var(--color-on-secondary-container);
+}
+
+.stock-toggle:checked::after {
+  transform: translateX(18px);
+}
+
+.stock-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.admin-status-text {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.admin-status-text--success {
+  color: var(--color-on-secondary-container);
+}
+
+.admin-status-text--error {
+  color: var(--color-on-error-container);
+}
+
+.extra-option:has(.extra-checkbox:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.extra-checkbox:disabled {
+  cursor: not-allowed;
 }

@@ -4,11 +4,10 @@ type IngredientKey = 'lettuce' | 'redOnion' | 'bread' | 'meat' | 'sauce' | 'toma
 type IngredientStock = Record<IngredientKey, boolean>
 
 interface StockUpdatePayload {
+    action?: unknown
     pin?: unknown
     stock?: unknown
 }
-
-const redis = Redis.fromEnv()
 
 const STOCK_STORAGE_KEY = 'culto_kibab_stock'
 
@@ -30,8 +29,20 @@ const DEFAULT_STOCK: IngredientStock = {
     tomato: true,
 }
 
+function getRedisClient(): Redis {
+    const url = process.env.KV_REST_API_URL
+    const token = process.env.KV_REST_API_TOKEN
+
+    if (!url || !token) {
+        throw new Error('Missing KV_REST_API_URL or KV_REST_API_TOKEN environment variables.')
+    }
+
+    return new Redis({ url, token })
+}
+
 export async function GET(): Promise<Response> {
     try {
+        const redis = getRedisClient()
         const savedStock = await redis.get<Partial<IngredientStock>>(STOCK_STORAGE_KEY)
         const stock: IngredientStock = savedStock
             ? { ...DEFAULT_STOCK, ...savedStock }
@@ -48,10 +59,14 @@ export async function GET(): Promise<Response> {
 export async function POST(request: Request): Promise<Response> {
     try {
         const body = (await request.json()) as StockUpdatePayload
-        const adminPin = process.env.ADMIN_PIN
+        const adminPin = process.env.ADMIN_PIN?.trim()
 
-        if (!adminPin || typeof body.pin !== 'string' || body.pin !== adminPin) {
+        if (!adminPin || typeof body.pin !== 'string' || body.pin.trim() !== adminPin) {
             return Response.json({ error: 'Invalid PIN' }, { status: 401 })
+        }
+
+        if (body.action === 'verify') {
+            return Response.json({ ok: true })
         }
 
         if (!body.stock || typeof body.stock !== 'object') {
@@ -69,6 +84,7 @@ export async function POST(request: Request): Promise<Response> {
             sanitizedStock[key] = value
         }
 
+        const redis = getRedisClient()
         await redis.set(STOCK_STORAGE_KEY, sanitizedStock)
 
         return Response.json({ ok: true, stock: sanitizedStock })

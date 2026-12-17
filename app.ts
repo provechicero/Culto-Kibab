@@ -8,8 +8,11 @@ interface Web3FormsResponse {
     message: string
 }
 
+type PinVerificationResult = 'valid' | 'invalid' | 'error'
+
 const WEB3FORMS_ENDPOINT: string = 'https://api.web3forms.com/submit'
 const WEB3FORMS_ACCESS_KEY: string = '6402e47b-12db-4669-9042-11e1394255db'
+const ADMIN_PIN_STORAGE_KEY: string = 'adminPin'
 
 const base_price: number = 4
 const min_quantity: number = 1
@@ -44,6 +47,14 @@ const modalErrorText = getRequiredElement<HTMLParagraphElement>('#modal-error-te
 const confirmationModal = getRequiredElement<HTMLDialogElement>('#confirmation-modal')
 const confirmationCloseBtn = getRequiredElement<HTMLButtonElement>('#confirmation-close-btn')
 const stockWarning = getRequiredElement<HTMLDivElement>('#stock-warning')
+
+const adminAccessBtn = getRequiredElement<HTMLButtonElement>('#admin-access-btn')
+const adminAccessModal = getRequiredElement<HTMLDialogElement>('#admin-access-modal')
+const adminAccessPin = getRequiredElement<HTMLInputElement>('#admin-access-pin')
+const adminAccessError = getRequiredElement<HTMLParagraphElement>('#admin-access-error')
+const adminAccessCancelBtn = getRequiredElement<HTMLButtonElement>('#admin-access-cancel-btn')
+const adminAccessSubmitBtn = getRequiredElement<HTMLButtonElement>('#admin-access-submit-btn')
+const adminAccessSubmitLabel = getRequiredElement<HTMLSpanElement>('#admin-access-submit-label')
 
 const extrasCheckboxes = document.querySelectorAll<HTMLInputElement>('input[name="extras"]')
 const doubleSauceCheckbox = document.querySelector<HTMLInputElement>('input[name="extras"][value="doble salsa"]')
@@ -173,6 +184,22 @@ async function sendOrderEmail(
     }
 }
 
+async function verifyAdminPin(pin: string): Promise<PinVerificationResult> {
+    try {
+        const response = await fetch('/api/stock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'verify', pin }),
+        })
+
+        if (response.ok) return 'valid'
+        if (response.status === 401) return 'invalid'
+        return 'error'
+    } catch {
+        return 'error'
+    }
+}
+
 quantityDecreaseBtn.addEventListener('click', () => {
     if (quantity > min_quantity) {
         quantity -= 1
@@ -239,6 +266,64 @@ modalConfirmBtn.addEventListener('click', async () => {
 
 confirmationCloseBtn.addEventListener('click', () => {
     confirmationModal.close()
+})
+
+adminAccessBtn.addEventListener('click', () => {
+    adminAccessPin.value = ''
+    adminAccessError.hidden = true
+    adminAccessModal.showModal()
+    adminAccessPin.focus()
+})
+
+adminAccessCancelBtn.addEventListener('click', () => {
+    adminAccessModal.close()
+})
+
+adminAccessSubmitBtn.addEventListener('click', async () => {
+    const pin = adminAccessPin.value.trim()
+
+    if (!pin) {
+        adminAccessError.textContent = 'Introduce el código maestro.'
+        adminAccessError.hidden = false
+        adminAccessPin.focus()
+        return
+    }
+
+    adminAccessError.hidden = true
+    adminAccessSubmitBtn.disabled = true
+    adminAccessCancelBtn.disabled = true
+    adminAccessSubmitLabel.textContent = 'Comprobando...'
+
+    try {
+        const result = await verifyAdminPin(pin)
+
+        if (result === 'valid') {
+            sessionStorage.setItem(ADMIN_PIN_STORAGE_KEY, pin)
+            window.location.href = 'admin.html'
+            return
+        }
+
+        if (result === 'invalid') {
+            adminAccessError.textContent = 'Código incorrecto.'
+            adminAccessPin.value = ''
+            adminAccessPin.focus()
+        } else {
+            adminAccessError.textContent = 'Error de conexión con el servidor.'
+        }
+
+        adminAccessError.hidden = false
+    } finally {
+        adminAccessSubmitBtn.disabled = false
+        adminAccessCancelBtn.disabled = false
+        adminAccessSubmitLabel.textContent = 'Entrar'
+    }
+})
+
+adminAccessPin.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Enter') {
+        event.preventDefault()
+        adminAccessSubmitBtn.click()
+    }
 })
 
 updateOrderSummary()
