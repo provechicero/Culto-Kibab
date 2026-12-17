@@ -99,7 +99,7 @@
             }
 
             sessionStorage.setItem(ADMIN_PIN_STORAGE_KEY, pin)
-            showStatus('Stock actualizado en la web.', false)
+            window.location.href = 'index.html'
         } catch {
             showStatus('Error de conexión con el servidor.', true)
         } finally {
