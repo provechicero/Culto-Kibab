@@ -3,6 +3,14 @@ interface SelectedExtras {
     selectedExtras: string[]
 }
 
+interface Web3FormsResponse {
+    success: boolean
+    message: string
+}
+
+const WEB3FORMS_ENDPOINT: string = 'https://api.web3forms.com/submit'
+const WEB3FORMS_ACCESS_KEY: string = '6402e47b-12db-4669-9042-11e1394255db'
+
 const base_price: number = 4
 const min_quantity: number = 1
 const max_quantity: number = 1
@@ -30,15 +38,19 @@ const modalOrderSummary = getRequiredElement<HTMLSpanElement>('#modal-order-summ
 const modalOrderTotal = getRequiredElement<HTMLSpanElement>('#modal-order-total')
 const modalCancelBtn = getRequiredElement<HTMLButtonElement>('#modal-cancel-btn')
 const modalConfirmBtn = getRequiredElement<HTMLButtonElement>('#modal-confirm-btn')
+const modalConfirmLabel = getRequiredElement<HTMLSpanElement>('#modal-confirm-label')
+const customerNameInput = getRequiredElement<HTMLInputElement>('#customer-name-input')
+const modalErrorText = getRequiredElement<HTMLParagraphElement>('#modal-error-text')
 const confirmationModal = getRequiredElement<HTMLDialogElement>('#confirmation-modal')
 const confirmationCloseBtn = getRequiredElement<HTMLButtonElement>('#confirmation-close-btn')
 const stockWarning = getRequiredElement<HTMLDivElement>('#stock-warning')
 
 const extrasCheckboxes = document.querySelectorAll<HTMLInputElement>('input[name="extras"]')
+const doubleSauceCheckbox = document.querySelector<HTMLInputElement>('input[name="extras"][value="doble salsa"]')
 
 const EuroFormatter = new Intl.NumberFormat('es-ES', {
     style: 'currency',
-    currency: 'EUR'
+    currency: 'EUR',
 })
 
 function formatEuro(amount: number): string {
@@ -50,7 +62,7 @@ function getSelectedExtras(): SelectedExtras {
     const selectedExtras: string[] = []
 
     extrasCheckboxes.forEach((checkbox) => {
-        if (checkbox.checked) {
+        if (checkbox.checked && !checkbox.disabled) {
             const extraPrice = parseFloat(checkbox.dataset.price || '0')
             extrasCost += extraPrice
             selectedExtras.push(checkbox.value)
@@ -83,12 +95,82 @@ function updateStockWarning(): void {
     stockWarning.hidden = missingIngredients.length === 0
 }
 
+function applyIngredientStock(stock: Record<string, boolean>): void {
+    for (const [ingredientKey, isInStock] of Object.entries(stock)) {
+        const item = document.querySelector<HTMLLIElement>(`li[data-ingredient="${ingredientKey}"]`)
+        if (!item) continue
+
+        const badge = item.querySelector<HTMLSpanElement>('.badge')
+        const icon = badge?.querySelector<HTMLSpanElement>('.material-symbols-outlined')
+        const label = badge?.querySelector<HTMLSpanElement>('span:last-child')
+
+        if (badge && icon && label) {
+            badge.classList.toggle('badge--success', isInStock)
+            badge.classList.toggle('badge--error', !isInStock)
+            icon.textContent = isInStock ? 'check_circle' : 'cancel'
+            label.textContent = isInStock ? 'Stock: Sí' : 'Stock: No'
+        }
+    }
+
+    if (doubleSauceCheckbox && typeof stock.sauce === 'boolean') {
+        doubleSauceCheckbox.disabled = !stock.sauce
+        if (!stock.sauce) {
+            doubleSauceCheckbox.checked = false
+        }
+    }
+
+    updateStockWarning()
+    updateOrderSummary()
+}
+
+async function loadStockFromServer(): Promise<void> {
+    try {
+        const response = await fetch('/api/stock', { cache: 'no-store' })
+        if (!response.ok) return
+
+        const stock = (await response.json()) as Record<string, boolean>
+        applyIngredientStock(stock)
+    } catch {
+        // Fallback to static HTML stock when running locally without backend
+    }
+}
+
 function resetOrder(): void {
     quantity = min_quantity
     extrasCheckboxes.forEach((checkbox) => {
         checkbox.checked = false
     })
     updateOrderSummary()
+}
+
+async function sendOrderEmail(
+    customerName: string,
+    orderSummary: string,
+    orderTotal: string
+): Promise<boolean> {
+    const formData = new FormData()
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY)
+    formData.append('from_name', 'Culto Kibab')
+    formData.append('subject', `Pedido de ${customerName} (${orderTotal}) — Culto Kibab`)
+    formData.append('Cliente', customerName)
+    formData.append('Pedido', orderSummary)
+    formData.append('Total', orderTotal)
+
+    try {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+            method: 'POST',
+            body: formData,
+        })
+
+        if (!response.ok) {
+            return false
+        }
+
+        const data = (await response.json()) as Web3FormsResponse
+        return data.success
+    } catch {
+        return false
+    }
 }
 
 quantityDecreaseBtn.addEventListener('click', () => {
@@ -112,6 +194,7 @@ extrasCheckboxes.forEach((checkbox) => {
 orderSubmitBtn.addEventListener('click', () => {
     modalOrderSummary.textContent = currentSummary
     modalOrderTotal.textContent = currentTotalText
+    modalErrorText.hidden = true
     orderModal.showModal()
 })
 
@@ -119,11 +202,39 @@ modalCancelBtn.addEventListener('click', () => {
     orderModal.close()
 })
 
-modalConfirmBtn.addEventListener('click', () => {
-    orderModal.close()
-    confirmationDetail.textContent = `Has pedido ${currentSummary} por un total de ${currentTotalText}.`
-    resetOrder()
-    confirmationModal.showModal()
+modalConfirmBtn.addEventListener('click', async () => {
+    const customerName = customerNameInput.value.trim()
+
+    if (!customerName) {
+        modalErrorText.textContent = 'Pon tu nombre para saber de quién es el pedido.'
+        modalErrorText.hidden = false
+        customerNameInput.focus()
+        return
+    }
+
+    modalErrorText.hidden = true
+    modalConfirmBtn.disabled = true
+    modalCancelBtn.disabled = true
+    modalConfirmLabel.textContent = 'Enviando...'
+
+    try {
+        const isSent = await sendOrderEmail(customerName, currentSummary, currentTotalText)
+
+        if (isSent) {
+            orderModal.close()
+            confirmationDetail.textContent = `${customerName}, has pedido ${currentSummary} por un total de ${currentTotalText}.`
+            customerNameInput.value = ''
+            resetOrder()
+            confirmationModal.showModal()
+        } else {
+            modalErrorText.textContent = 'No se pudo enviar el pedido. Inténtalo de nuevo.'
+            modalErrorText.hidden = false
+        }
+    } finally {
+        modalConfirmBtn.disabled = false
+        modalCancelBtn.disabled = false
+        modalConfirmLabel.textContent = 'Confirmar'
+    }
 })
 
 confirmationCloseBtn.addEventListener('click', () => {
@@ -132,3 +243,4 @@ confirmationCloseBtn.addEventListener('click', () => {
 
 updateOrderSummary()
 updateStockWarning()
+loadStockFromServer()

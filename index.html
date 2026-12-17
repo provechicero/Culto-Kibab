@@ -209,13 +209,28 @@
         <span id="modal-order-total" class="order-total"></span>
       </div>
 
+      <div class="modal-field">
+        <label for="customer-name-input" class="modal-field-label">¿A nombre de quién?</label>
+        <input
+          id="customer-name-input"
+          class="modal-text-input"
+          type="text"
+          name="customerName"
+          placeholder="Tu nombre"
+          autocomplete="name"
+          maxlength="60"
+          required
+        >
+        <p id="modal-error-text" class="modal-error-text" hidden role="alert"></p>
+      </div>
+
       <div class="order-modal-actions">
         <button id="modal-cancel-btn" class="secondary-button" type="button">
           Cancelar
         </button>
         <button id="modal-confirm-btn" class="primary-button" type="button">
           <span class="material-symbols-outlined" aria-hidden="true">check</span>
-          <span>Confirmar</span>
+          <span id="modal-confirm-label">Confirmar</span>
         </button>
       </div>
     </div>

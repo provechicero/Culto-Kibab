@@ -548,7 +548,7 @@ button {
 }
 
 /* ==========================================================================
-   Confirmation Banner & Order Dock
+    Confirmation Banner & Order Dock
    ========================================================================== */
 
 .order-dock {
@@ -703,4 +703,49 @@ button {
 
 .modal-status-icon .material-symbols-outlined {
   font-size: 22px;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.modal-field-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.modal-text-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-low);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  transition: border-color var(--duration-state) var(--easing-state);
+}
+
+.modal-text-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.modal-error-text {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--color-on-error-container);
 }
